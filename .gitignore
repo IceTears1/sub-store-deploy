@@ -1,0 +1,15 @@
+config.env
+*.env.local
+data/
+*.db
+*.tar.gz
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.tmp
+*.bak
