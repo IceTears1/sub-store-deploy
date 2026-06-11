@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create release archive
+        run: |
+          mkdir -p release
+          cp install.sh manage.sh uninstall.sh docker-compose.yml Caddyfile.example config.example.env Makefile LICENSE README.md CHANGELOG.md SECURITY.md release/
+          cp -r docs extras release/
+          chmod +x release/*.sh
+          tar czf sub-store-deploy-${{ github.ref_name }}.tar.gz release/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: sub-store-deploy-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

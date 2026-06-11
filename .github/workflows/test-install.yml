@@ -1,0 +1,112 @@
+name: Test Install
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'install.sh'
+      - 'manage.sh'
+      - 'uninstall.sh'
+      - 'docker-compose.yml'
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: '0 8 * * 1'  # 每周一 8 点 UTC
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Run ShellCheck
+        run: |
+          shellcheck install.sh
+          shellcheck manage.sh
+          shellcheck uninstall.sh
+
+  compose:
+    name: Docker Compose Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set environment variables
+        run: |
+          echo "SECRET_PATH=/test-path" >> $GITHUB_ENV
+          echo "SUB_STORE_PORT=3001" >> $GITHUB_ENV
+          echo "DATA_DIR=./data" >> $GITHUB_ENV
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
+
+  files:
+    name: File Completeness
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          required_files=(
+            "install.sh"
+            "manage.sh"
+            "uninstall.sh"
+            "docker-compose.yml"
+            "Caddyfile.example"
+            "config.example.env"
+            "README.md"
+            "CHANGELOG.md"
+            "LICENSE"
+            "SECURITY.md"
+            "Makefile"
+            ".gitignore"
+            "docs/usage.md"
+            "docs/client-config.md"
+            "docs/troubleshooting.md"
+            "extras/healthcheck.sh"
+            "extras/ssl-renew.sh"
+          )
+
+          missing=0
+          for file in "${required_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "Missing: $file"
+              missing=$((missing + 1))
+            fi
+          done
+
+          if [[ $missing -gt 0 ]]; then
+            echo "ERROR: $missing required files are missing"
+            exit 1
+          fi
+
+          echo "All required files present"
+
+  syntax:
+    name: Bash Syntax Check
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        script:
+          - install.sh
+          - manage.sh
+          - uninstall.sh
+          - extras/healthcheck.sh
+          - extras/ssl-renew.sh
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check syntax of ${{ matrix.script }}
+        run: bash -n ${{ matrix.script }}
