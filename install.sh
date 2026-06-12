@@ -4,7 +4,7 @@ set -euo pipefail
 # ============================================================
 # Sub-Store Deploy — 一键安装脚本
 # 版本：1.0.0
-# 仓库：https://github.com/your-username/sub-store-deploy
+# 仓库：https://github.com/IceTears1/sub-store-deploy
 # ============================================================
 
 VERSION="1.0.0"
@@ -815,7 +815,7 @@ print_result() {
     echo "║   3. 创建组合订阅并获取订阅链接                           ║"
     echo "║   4. 在客户端中导入订阅链接                               ║"
     echo "║                                                           ║"
-    echo "║   文档：https://github.com/your-username/sub-store-deploy ║"
+    echo "║   文档：https://github.com/IceTears1/sub-store-deploy ║"
     echo "║                                                           ║"
     echo "╚═══════════════════════════════════════════════════════════╝"
     echo ""

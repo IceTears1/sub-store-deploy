@@ -244,7 +244,7 @@ ss -tlnp 'sport = :80 or sport = :443'
 3. **在新服务器安装**
    ```bash
    # 确保域名 A 记录已指向新服务器 IP
-   curl -fsSL https://raw.githubusercontent.com/your-username/sub-store-deploy/main/install.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/IceTears1/sub-store-deploy/main/install.sh | bash
    ```
 
 4. **还原数据**

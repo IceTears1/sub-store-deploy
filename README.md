@@ -48,13 +48,13 @@ Sub-Store Docker 容器（仅监听 127.0.0.1:3001）
 **方式一：curl 直接运行**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/your-username/sub-store-deploy/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/IceTears1/sub-store-deploy/main/install.sh | sudo bash
 ```
 
 **方式二：git clone 后运行**
 
 ```bash
-git clone https://github.com/your-username/sub-store-deploy.git
+git clone https://github.com/IceTears1/sub-store-deploy.git
 cd sub-store-deploy
 sudo bash install.sh
 ```
